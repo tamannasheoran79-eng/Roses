@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Wait—Don’t Close This 🐰</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: linear-gradient(135deg, #e6f4ff, #fff0f6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Poppins', 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 30px;
+      padding: 42px 32px;
+      width: 400px;
+      text-align: center;
+      box-shadow: 0 25px 50px rgba(120, 160, 200, 0.35);
+      position: relative;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .cloud {
+      position: absolute;
+      top: -35px;
+      right: -30px;
+      font-size: 75px;
+      opacity: 0.3;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 2.1em;
+      color: #ff6fae;
+      letter-spacing: 1px;
+    }
+
+    .subtitle {
+      font-size: 1em;
+      color: #7fa6c9;
+      margin-top: 6px;
+    }
+
+    .bunny {
+      font-size: 100px;
+      margin: 20px 0;
+      cursor: pointer;
+      animation: chaos 1.8s infinite;
+    }
+
+    p {
+      color: #5f7f9f;
+      font-size: 1.05em;
+      line-height: 1.6;
+      margin: 12px 0;
+    }
+
+    .tease {
+      font-size: 1.1em;
+      color: #ff5c8a;
+      font-weight: 600;
+      display: none;
+    }
+
+    .footer {
+      margin-top: 20px;
+      font-size: 0.95em;
+      color: #89aac7;
+    }
+
+    @keyframes chaos {
+      0% { transform: rotate(0deg) translateY(0); }
+      25% { transform: rotate(5deg) translateY(-6px); }
+      50% { transform: rotate(-5deg) translateY(6px); }
+      75% { transform: rotate(3deg) translateY(-4px); }
+      100% { transform: rotate(0deg) translateY(0); }
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .chaos-text {
+      position: absolute;
+      font-size: 1.2em;
+      animation: pop 0.8s ease-out forwards;
+    }
+
+    @keyframes pop {
+      from { transform: scale(0); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+  </style>
+</head>
+
+<body>
+
+ <audio id="bgMusic" loop>
+  <source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_5f30d31d65.mp3" type="audio/mpeg">
+</audio>
+
+  <div class="card">
+    <div class="cloud">☁️</div>
+
+    <h1>Happy Rose Day 🌹</h1>
+    <div class="subtitle">click the bunny. trust me.</div>
+
+    <div class="bunny" onclick="activateChaos()">🐰🌹</div>
+
+    <p>
+      This bunny was supposed to behave.
+      <br>It chose chaos instead.
+    </p>
+
+    <p class="tease" id="teaseText">
+      Congratulations.  
+      You activated ✨MAXIMUM CUTENESS✨
+    </p>
+
+    <p>
+      Roses are temporary,<br>
+      but this surprise?  
+      unforgettable 😏
+    </p>
+
+    <div class="footer">
+      made with chaos, teasing & a mischievous bunny 🐇💥
+    </div>
+  </div>
+
+  <script>
+    function activateChaos() {
+      document.getElementById("teaseText").style.display = "block";
+
+      const messages = [
+        "WHY DID YOU CLICK 😭",
+        "hehe too late 🐰",
+        "rose thief detected 🌹",
+        "this was planned btw",
+        "you smiled. i win 😏"
+      ];
+
+      for (let i = 0; i < 5; i++) {
+        const text = document.createElement("div");
+        text.className = "chaos-text";
+        text.innerText = messages[Math.floor(Math.random() * messages.length)];
+        text.style.left = Math.random() * window.innerWidth + "px";
+        text.style.top = Math.random() * window.innerHeight + "px";
+        document.body.appendChild(text);
+
+        setTimeout(() => text.remove(), 1200);
+      }
+
+      document.getElementById("bgMusic").play();
+    }
+  </script>
+
+</body>
+</html>
